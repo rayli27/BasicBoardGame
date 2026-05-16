@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Basic Board Game Tracker</title>
-  <link rel="stylesheet" href="style.css">
+  <title>YF Parents Appreciation Night 2026</title>
+  <link rel="stylesheet" href="style.css?v=finish-order-game">
 </head>
 <body>
   <main class="app-shell">
     <section id="setupView" class="view setup-view" aria-labelledby="setupTitle">
       <div class="panel intro-panel">
         <p class="eyebrow">Board Tracker</p>
-        <h1 id="setupTitle">Basic Board Game</h1>
+        <h1 id="setupTitle">YF Parents Appreciation Night 2026</h1>
         <p class="intro-copy">Set the player count, play your offline activity, rank everyone, and the tracker moves the pieces.</p>
 
         <form id="setupForm" class="setup-form">
@@ -26,35 +26,43 @@
     </section>
 
     <section id="gameView" class="view game-view hidden" aria-labelledby="gameTitle">
-      <header class="game-header">
-        <div>
-          <p class="eyebrow">Round <span id="roundNumber">1</span></p>
-          <h1 id="gameTitle">Rank the activity results</h1>
-        </div>
-        <button id="resetGame" type="button" class="secondary-button">New Game</button>
-      </header>
-
       <section class="board-area" aria-label="Game board">
-        <div id="board" class="board"></div>
-      </section>
+        <div class="board-stage">
+          <header class="game-header board-panel">
+            <div>
+              <p class="eyebrow">YF Parents Appreciation Night 2026</p>
+              <h1 id="gameTitle">Game Board</h1>
+              <span id="roundNumber" class="hidden">1</span>
+            </div>
+            <button id="resetGame" type="button" class="secondary-button">New Game</button>
+          </header>
 
-      <section class="game-grid">
-        <div class="panel standings-panel">
-          <h2>Positions</h2>
-          <ul id="standings" class="standings-list"></ul>
-        </div>
-
-        <form id="roundForm" class="panel round-panel">
-          <div class="panel-heading">
-            <h2>Activity Ranking</h2>
-            <p>Choose each player in finish order, then submit the round.</p>
+          <div class="board-frame">
+            <div id="board" class="board"></div>
           </div>
-          <ol id="rankingList" class="ranking-list"></ol>
-          <button id="submitRound" type="submit">Apply Movement</button>
-        </form>
-      </section>
 
-      <section id="roundSummary" class="summary-panel" aria-live="polite"></section>
+          <form id="roundForm" class="board-panel round-panel">
+            <div class="panel-heading">
+              <h2>Activity Ranking</h2>
+              <p>After each activity, click players in finish order.</p>
+            </div>
+            <ol id="rankingList" class="ranking-list"></ol>
+            <div id="playerChoices" class="player-choice-grid"></div>
+            <div class="ranking-actions">
+              <button id="undoRank" type="button" class="secondary-button">Undo</button>
+              <button id="clearRanks" type="button" class="secondary-button">Clear</button>
+              <button id="submitRound" type="submit">Move Players</button>
+            </div>
+            <button id="nextActivity" type="button" class="next-activity-button hidden">Next Activity</button>
+            <div class="finishers-panel">
+              <h3>Finished</h3>
+              <ol id="finishersList" class="finishers-list"></ol>
+            </div>
+            <button id="finishGame" type="button" class="secondary-button finish-game-button">Finish Game</button>
+          </form>
+
+        </div>
+      </section>
     </section>
 
     <section id="gameOverView" class="view game-over-view hidden" aria-labelledby="winnerTitle">
@@ -68,7 +76,25 @@
     </section>
   </main>
 
-  <script src="script.js"></script>
+  <div id="welcomeModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="modal-panel">
+      <p class="eyebrow">YF Parents Appreciation Night 2026</p>
+      <h2 id="welcomeTitle">Let the games begin!</h2>
+      <p>Play an activity, tap the finish order, and watch everyone race to the finish.</p>
+      <button id="closeWelcome" type="button">Start the First Activity</button>
+    </div>
+  </div>
+
+  <div id="spotModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="spotTitle">
+    <div id="spotModalPanel" class="modal-panel spot-modal-panel">
+      <p id="spotEyebrow" class="eyebrow">Landed</p>
+      <h2 id="spotTitle"></h2>
+      <p id="spotMessage"></p>
+      <button id="continueSpot" type="button">Continue</button>
+    </div>
+  </div>
+
+  <script src="script.js?v=finish-order-game"></script>
 </body>
 </html>
 
