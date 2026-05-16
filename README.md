@@ -10,7 +10,7 @@ A browser-based board game tracker for YF Parents Appreciation Night 2026. The a
 - After each activity, click players in finish order.
 - Movement awards are:
   - 1st place: 6 spaces
-  - 2nd place: 3 spaces
+  - 2nd place: 4 spaces
   - 3rd place: 2 spaces
   - Everyone else: 1 space
 - Players move one at a time, one space at a time.
@@ -64,7 +64,7 @@ To change movement awards, edit `MOVEMENT_AWARDS`:
 ```js
 const MOVEMENT_AWARDS = {
   first: 6,
-  second: 3,
+  second: 4,
   third: 2,
   rest: 1
 };

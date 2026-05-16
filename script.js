@@ -7,7 +7,7 @@ const BOARD_SPACES = [
 
 const MOVEMENT_AWARDS = {
   first: 6,
-  second: 3,
+  second: 4,
   third: 2,
   rest: 1
 };
